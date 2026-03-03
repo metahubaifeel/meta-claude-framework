@@ -14,8 +14,8 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/yourusername/everything-claude-code.git
-cd everything-claude-code
+git clone https://github.com/metahubaifeel/meta-claude-framework.git
+cd meta-claude-framework
 
 # 2. 运行安装脚本
 ./install.sh
@@ -93,5 +93,5 @@ claude --restart
 
 ## 获取帮助
 
-- [GitHub Issues](https://github.com/yourusername/everything-claude-code/issues)
-- [Discussions](https://github.com/yourusername/everything-claude-code/discussions)
+- [GitHub Issues](https://github.com/metahubaifeel/meta-claude-framework/issues)
+- [Discussions](https://github.com/metahubaifeel/meta-claude-framework/discussions)

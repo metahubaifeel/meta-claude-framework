@@ -44,7 +44,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/yourusername/everything-claude-code.git
+git clone https://github.com/metahubaifeel/meta-claude-framework.git
 
 # 安装到 Claude Code
 ./install.sh
