@@ -1,0 +1,30 @@
+# Claude Code specific
+.claude/cache/
+.claude/debug/
+.claude/file-history/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+.claude-backup-*/
+
+# Test artifacts
+test-results/
+coverage/
+*.tmp
+
+# Local configuration
+.claude/config.local.json
+.env
+.env.local

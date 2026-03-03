@@ -1,0 +1,66 @@
+name: Validate Skills and Agents
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Validate skill metadata
+      run: |
+        for skill_dir in skills/*/; do
+          skill_name=$(basename "$skill_dir")
+          echo "Validating $skill_name..."
+
+          # Check SKILL.md exists
+          if [ ! -f "${skill_dir}SKILL.md" ]; then
+            echo "❌ Missing SKILL.md in $skill_name"
+            exit 1
+          fi
+
+          # Check metadata header
+          if ! head -10 "${skill_dir}SKILL.md" | grep -q "^---"; then
+            echo "❌ Missing metadata header in $skill_name"
+            exit 1
+          fi
+
+          echo "✅ $skill_name passed"
+        done
+
+    - name: Check agent definitions
+      run: |
+        for agent_file in agents/*.md; do
+          agent_name=$(basename "$agent_file" .md)
+          echo "Checking $agent_name..."
+
+          # Check metadata header
+          if ! head -10 "$agent_file" | grep -q "^---"; then
+            echo "❌ Missing metadata header in $agent_name"
+            exit 1
+          fi
+
+          echo "✅ $agent_name passed"
+        done
+
+    - name: Check for broken links
+      run: |
+        # This would require a link checker tool
+        echo "Link check placeholder"
+
+    - name: Validate directory structure
+      run: |
+        # Check required directories exist
+        for dir in skills agents rules/common; do
+          if [ ! -d "$dir" ]; then
+            echo "❌ Missing required directory: $dir"
+            exit 1
+          fi
+          echo "✅ Directory exists: $dir"
+        done
