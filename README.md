@@ -1,4 +1,4 @@
-# Everything Claude Code (ECC)
+# Meta Claude Framework (MCF)
 
 > 一个完整的 Claude Code 开发纪律框架 —— 让 AI 在写代码之前，先走完专业开发者该走的流程。
 
